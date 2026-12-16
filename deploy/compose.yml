@@ -1,5 +1,5 @@
 services:
-  backend:
+  groupe8-backend:
     image: "${IMAGE_TAG}"
     env_file:
       - .env
@@ -17,11 +17,11 @@ services:
       start_period: 10s
     restart: unless-stopped
     depends_on:
-      db:
+      groupe8-db:
         condition: service_healthy
         required: false
 
-  db:
+  groupe8-db:
     image: postgres:16-alpine
     profiles: ["db"]
     env_file:
@@ -31,7 +31,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
       POSTGRES_DB: ${POSTGRES_DB:-taskd}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - groupe8-postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-taskd} -d ${POSTGRES_DB:-taskd}"]
       interval: 5s
@@ -40,4 +40,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  postgres_data:
+  groupe8-postgres_data:
